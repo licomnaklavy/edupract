@@ -1,0 +1,23 @@
+{
+  "1": {
+    "id": 1,
+    "name": "Томат",
+    "optimal_temp": 24.0,
+    "optimal_humidity": 65.0,
+    "growth_days": 90
+  },
+  "2": {
+    "id": 2,
+    "name": "Огурец",
+    "optimal_temp": 22.0,
+    "optimal_humidity": 70.0,
+    "growth_days": 60
+  },
+  "3": {
+    "id": 3,
+    "name": "Перец",
+    "optimal_temp": 25.0,
+    "optimal_humidity": 60.0,
+    "growth_days": 120
+  }
+}

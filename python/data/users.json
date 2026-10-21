@@ -1,0 +1,32 @@
+{
+  "ivanov": {
+    "login": "ivanov",
+    "full_name": "Иванов И.И.",
+    "role": "agronomist",
+    "registered_at": "2026-10-21T15:27:48"
+  },
+  "petrova": {
+    "login": "petrova",
+    "full_name": "Петрова П.П.",
+    "role": "operator",
+    "registered_at": "2026-10-21T15:27:48"
+  },
+  "sidorov": {
+    "login": "sidorov",
+    "full_name": "Сидоров С.С.",
+    "role": "manager",
+    "registered_at": "2026-10-21T15:27:48"
+  },
+  "teplica1": {
+    "login": "teplica1",
+    "full_name": "Теплица №1",
+    "role": "supplier",
+    "registered_at": "2026-10-21T15:27:48"
+  },
+  "set_market": {
+    "login": "set_market",
+    "full_name": "Сеть «Маркет»",
+    "role": "buyer",
+    "registered_at": "2026-10-21T15:27:48"
+  }
+}

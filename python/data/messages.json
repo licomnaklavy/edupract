@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "author": "ivanov",
+    "culture_id": 1,
+    "culture_name": "Томат",
+    "tag": "tomato-temp-2026",
+    "text": "Оптимальная температура для томатов подтверждена.",
+    "temperature": 24.5,
+    "humidity": 66.0,
+    "batch_id": null,
+    "created_at": "2026-10-21T15:27:48"
+  },
+  {
+    "id": 2,
+    "author": "petrova",
+    "culture_id": 2,
+    "culture_name": "Огурец",
+    "tag": "cucumber-humidity-2026",
+    "text": "Повысили влажность до 72% — рост ускорился.",
+    "temperature": 22.3,
+    "humidity": 72.0,
+    "batch_id": null,
+    "created_at": "2026-10-21T15:27:48"
+  },
+  {
+    "id": 3,
+    "author": "ivanov",
+    "culture_id": 1,
+    "culture_name": "Томат",
+    "tag": "batch1-agro-report",
+    "text": "Партия соответствует нормам.",
+    "temperature": 24.2,
+    "humidity": 65.5,
+    "batch_id": 1,
+    "created_at": "2026-10-21T15:27:48"
+  }
+]

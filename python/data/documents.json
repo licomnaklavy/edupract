@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "batch_id": 1,
+    "type": "INVOICE",
+    "number": "INV-2026-001",
+    "uploader": "teplica1",
+    "file_path": "docs/inv001.pdf",
+    "status": "UPLOADED",
+    "uploaded_at": "2026-10-21T15:27:48"
+  },
+  {
+    "id": 2,
+    "batch_id": 1,
+    "type": "QUALITY_CERT",
+    "number": "QC-2026-001",
+    "uploader": "teplica1",
+    "file_path": "docs/qc001.pdf",
+    "status": "UPLOADED",
+    "uploaded_at": "2026-10-21T15:27:48"
+  },
+  {
+    "id": 3,
+    "batch_id": 1,
+    "type": "PHYTOSANITARY",
+    "number": "PHY-2026-001",
+    "uploader": "teplica1",
+    "file_path": "docs/phy001.pdf",
+    "status": "UPLOADED",
+    "uploaded_at": "2026-10-21T15:27:48"
+  },
+  {
+    "id": 4,
+    "batch_id": 1,
+    "type": "ACCEPTANCE_ACT",
+    "number": "ACT-2026-001",
+    "uploader": "set_market",
+    "file_path": "docs/act001.pdf",
+    "status": "UPLOADED",
+    "uploaded_at": "2026-10-21T15:27:48"
+  }
+]

@@ -1,0 +1,11 @@
+data/*.json
+data/*.log
+data/*.csv
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+*.iml
+target/
+*.class
+out/

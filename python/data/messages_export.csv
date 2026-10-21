@@ -1,0 +1,4 @@
+id,author,culture_name,tag,text,temperature,humidity,batch_id,created_at
+1,ivanov,Томат,tomato-temp-2026,Оптимальная температура для томатов подтверждена.,24.5,66.0,,2026-10-21T15:27:48
+2,petrova,Огурец,cucumber-humidity-2026,Повысили влажность до 72% — рост ускорился.,22.3,72.0,,2026-10-21T15:27:48
+3,ivanov,Томат,batch1-agro-report,Партия соответствует нормам.,24.2,65.5,1,2026-10-21T15:27:48

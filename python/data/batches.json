@@ -1,0 +1,13 @@
+{
+  "1": {
+    "id": 1,
+    "supplier": "teplica1",
+    "culture_id": 1,
+    "culture_name": "Томат",
+    "volume_kg": 500.0,
+    "harvest_date": "2026-10-15",
+    "status": "DOCS_PENDING",
+    "buyer": null,
+    "created_at": "2026-10-21T15:27:48"
+  }
+}
