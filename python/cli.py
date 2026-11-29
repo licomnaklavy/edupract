@@ -1,20 +1,37 @@
 import os
-import greenhouse_hub as hub
+import json
+import urllib.request
+import urllib.error
+
+SERVER_URL = "http://localhost:8080"
 
 def clear():
     os.system('cls' if os.name == 'nt' else 'clear')
 
-def print_header():
-    print("=" * 50)
-    print(" ХАБ ОБМЕНА ИНФОРМАЦИЕЙ (ТЕПЛИЧНЫЙ КОМПЛЕКС) ")
-    print("=" * 50)
+def send_request(endpoint, data=None, method='POST'):
+    url = f"{SERVER_URL}{endpoint}"
+    req = urllib.request.Request(url, method=method)
+    
+    if data:
+        req.add_header('Content-Type', 'application/json')
+        req.data = json.dumps(data).encode('utf-8')
+        
+    try:
+        with urllib.request.urlopen(req) as response:
+            return json.loads(response.read().decode('utf-8'))
+    except urllib.error.URLError:
+        print("ОШИБКА: Сервер не запущен. Запустите server.py!")
+        return None
+    except Exception as e:
+        print(f"Ошибка сети: {e}")
+        return None
 
 def main():
-    hub.init_storage()
-    
     while True:
         clear()
-        print_header()
+        print("=" * 50)
+        print(" ХАБ ОБМЕНА (КЛИЕНТ) ")
+        print("=" * 50)
         print("1. Зарегистрировать пользователя")
         print("2. Создать новую партию овощей")
         print("3. Загрузить документ к партии")
@@ -29,68 +46,58 @@ def main():
         if choice == "1":
             login = input("Логин: ")
             name = input("ФИО/Название: ")
-            print("Роли: agronomist, operator, manager, supplier, buyer")
-            role = input("Роль: ")
-            res = hub.register_user(login, name, role)
-            print(f"Результат: {'Успешно' if res else 'Ошибка (уже существует или неверная роль)'}")
+            role = input("Роль (agronomist, supplier, buyer): ")
+            res = send_request('/register', {'login': login, 'name': name, 'role': role})
+            if res: print(f"Результат: {'Успешно' if res.get('success') else 'Ошибка'}")
             
         elif choice == "2":
             supplier = input("Логин поставщика: ")
-            print("Доступные культуры: id=1 (Томат), id=2 (Огурец)")
-            cid = input("ID культуры: ")
+            cid = input("ID культуры (1 или 2): ")
             weight = float(input("Вес (кг): "))
             date = input("Дата сбора (ГГГГ-ММ-ДД): ")
-            res = hub.create_batch(supplier, int(cid), weight, date)
-            if res:
-                print(f"Партия успешно создана! ID: {res}")
+            res = send_request('/create_batch', {
+                'supplier': supplier, 'culture_id': int(cid), 'volume': weight, 'date': date
+            })
+            if res and res.get('batch_id'):
+                print(f"Партия создана! ID: {res['batch_id']}")
             else:
-                print("Ошибка: проверьте логин поставщика и ID культуры.")
-            
+                print("Ошибка создания партии.")
+
         elif choice == "3":
-            try:
-                bid = int(input("ID партии: "))
-                uploader = input("Логин загружающего: ")
-                print("Типы: INVOICE, QUALITY_CERT, PHYTOSANITARY, ACCEPTANCE_ACT")
-                dtype = input("Тип документа: ")
-                number = input("Номер документа: ")
-                res = hub.attach_document(bid, uploader, dtype, number)
-                print(f"Результат: {'Успешно' if res else 'Ошибка (нет прав или партии)'}")
-            except ValueError:
-                print("Ошибка ввода ID.")
+            bid = int(input("ID партии: "))
+            uploader = input("Логин загружающего: ")
+            dtype = input("Тип (INVOICE, QUALITY_CERT, ACCEPTANCE_ACT): ")
+            number = input("Номер документа: ")
+            res = send_request('/attach_doc', {
+                'batch_id': bid, 'uploader': uploader, 'type': dtype, 'number': number
+            })
+            if res: print(f"Документ загружен. ID: {res.get('doc_id')}")
 
         elif choice == "4":
-            try:
-                bid = int(input("ID партии: "))
-                val = hub.validate_batch_package(bid)
-                if "error" in val:
-                    print("Партия не найдена.")
-                else:
-                    print(f"Комплектность: {'ПОЛНАЯ' if val['complete'] else 'НЕПОЛНАЯ'}")
-                    if not val['complete']:
-                        print(f"Не хватает: {val['missing']}")
-                    print(f"Текущий статус: {hub.batches[bid]['status']}")
-            except ValueError:
-                print("Ошибка ввода.")
+            bid = int(input("ID партии: "))
+            res = send_request('/validate', {'batch_id': bid})
+            if res:
+                print(f"Комплектность: {'ПОЛНАЯ' if res.get('complete') else 'НЕПОЛНАЯ'}")
+                if not res.get('complete'):
+                    print(f"Не хватает: {res.get('missing')}")
 
         elif choice == "5":
-            try:
-                bid = int(input("ID партии: "))
-                buyer = input("Логин покупателя: ")
-                res = hub.route_to_buyer(bid, buyer)
-                print(f"Результат: {'Отправлено' if res else 'Ошибка (партия не готова или неверный покупатель)'}")
-            except ValueError:
-                print("Ошибка ввода.")
+            bid = int(input("ID партии: "))
+            buyer = input("Логин покупателя: ")
+            res = send_request('/route', {'batch_id': bid, 'buyer': buyer})
+            if res:
+                print("Отправлено!" if res.get('success') else "Ошибка отправки.")
 
         elif choice == "6":
-            if not hub.batches:
-                print("Партий нет.")
-            for b in hub.batches.values():
-                print(f"[{b['id']}] {b['culture_name']} | {b['volume_kg']} кг | Статус: {b['status']} | Покупатель: {b['buyer']}")
+            res = send_request('/batches', method='GET')
+            if res is not None:
+                if not res: print("Партий нет.")
+                for b in res:
+                    print(f"[{b['id']}] {b['culture_name']} | {b['volume_kg']} кг | {b['status']}")
             
         elif choice == "0":
             break
-        
-        # Пауза (как в Java)
+            
         if choice != "0":
             input("\nНажмите Enter для продолжения...")
 
